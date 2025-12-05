@@ -71,22 +71,25 @@ OUTPUT_DIR="~/Downloads"
 OUTPUT_TEMPLATE="%(title)s.%(ext)s"
 
 # Better video codec options for Mac compatibility
-RECODE_VIDEO="--recode-video mp4"  # Re-encode to ensure compatibility
+# Use H.264 video codec and AAC audio codec for QuickTime compatibility
 
 case $choice in
   1)
     echo -e "${GREEN}⏬ Downloading best quality...${NC}"
-    yt-dlp $COOKIE_OPTION -f "bestvideo+bestaudio" $RECODE_VIDEO \
+    yt-dlp $COOKIE_OPTION -f "bestvideo+bestaudio/best" --merge-output-format mp4 \
+      --postprocessor-args "ffmpeg:-c:v libx264 -c:a aac -movflags +faststart" \
       -o "$OUTPUT_DIR/$OUTPUT_TEMPLATE" "$url"
     ;;
   2)
     echo -e "${GREEN}⏬ Downloading 720p...${NC}"
-    yt-dlp $COOKIE_OPTION -f "bestvideo[height<=720]+bestaudio/best" $RECODE_VIDEO \
+    yt-dlp $COOKIE_OPTION -f "bestvideo[height<=720]+bestaudio/best" --merge-output-format mp4 \
+      --postprocessor-args "ffmpeg:-c:v libx264 -c:a aac -movflags +faststart" \
       -o "$OUTPUT_DIR/$OUTPUT_TEMPLATE" "$url"
     ;;
   3)
     echo -e "${GREEN}⏬ Downloading 480p...${NC}"
-    yt-dlp $COOKIE_OPTION -f "bestvideo[height<=480]+bestaudio/best" $RECODE_VIDEO \
+    yt-dlp $COOKIE_OPTION -f "bestvideo[height<=480]+bestaudio/best" --merge-output-format mp4 \
+      --postprocessor-args "ffmpeg:-c:v libx264 -c:a aac -movflags +faststart" \
       -o "$OUTPUT_DIR/$OUTPUT_TEMPLATE" "$url"
     ;;
   4)
@@ -99,7 +102,8 @@ case $choice in
     read -p "Enter max quality (360/480/720/1080) [Default: 720]: " playlist_quality
     playlist_quality=${playlist_quality:-720}
     yt-dlp $COOKIE_OPTION -f "bestvideo[height<=$playlist_quality]+bestaudio/best" \
-      $RECODE_VIDEO \
+      --merge-output-format mp4 \
+      --postprocessor-args "ffmpeg:-c:v libx264 -c:a aac -movflags +faststart" \
       -o "~/Downloads/Playlist/%(playlist_index)s-%(title)s.%(ext)s" "$url"
     ;;
   6)
@@ -110,13 +114,16 @@ case $choice in
     if [[ "$download_specific" == "y" || "$download_specific" == "Y" ]]; then
       read -p "Enter format code: " format_code
       echo -e "${GREEN}⏬ Downloading format $format_code...${NC}"
-      yt-dlp $COOKIE_OPTION -f "$format_code" $RECODE_VIDEO -o "$OUTPUT_DIR/$OUTPUT_TEMPLATE" "$url"
+      yt-dlp $COOKIE_OPTION -f "$format_code" --merge-output-format mp4 \
+        --postprocessor-args "ffmpeg:-c:v libx264 -c:a aac -movflags +faststart" \
+        -o "$OUTPUT_DIR/$OUTPUT_TEMPLATE" "$url"
     fi
     ;;
   7)
     echo -e "${GREEN}📝 Downloading with subtitles...${NC}"
     yt-dlp $COOKIE_OPTION --write-subs --sub-lang en --embed-subs \
-      -f "bestvideo+bestaudio" $RECODE_VIDEO \
+      -f "bestvideo+bestaudio/best" --merge-output-format mp4 \
+      --postprocessor-args "ffmpeg:-c:v libx264 -c:a aac -movflags +faststart" \
       -o "$OUTPUT_DIR/$OUTPUT_TEMPLATE" "$url"
     ;;
   8)
@@ -127,17 +134,22 @@ case $choice in
       # If empty, download best quality
       echo -e "${GREEN}⏬ Downloading best available quality...${NC}"
       yt-dlp $COOKIE_OPTION -f "bestvideo+bestaudio/best" \
-        $RECODE_VIDEO -o "$OUTPUT_DIR/$OUTPUT_TEMPLATE" "$url"
+        --merge-output-format mp4 \
+        --postprocessor-args "ffmpeg:-c:v libx264 -c:a aac -movflags +faststart" \
+        -o "$OUTPUT_DIR/$OUTPUT_TEMPLATE" "$url"
     else
       # Show what will be downloaded
       echo -e "${BLUE}🔍 Finding best video ≤${custom_height}p...${NC}"
       yt-dlp $COOKIE_OPTION -f "bestvideo[height<=$custom_height]+bestaudio/bestvideo+bestaudio/best" \
-        $RECODE_VIDEO -o "$OUTPUT_DIR/$OUTPUT_TEMPLATE" "$url"
+        --merge-output-format mp4 \
+        --postprocessor-args "ffmpeg:-c:v libx264 -c:a aac -movflags +faststart" \
+        -o "$OUTPUT_DIR/$OUTPUT_TEMPLATE" "$url"
     fi
     ;;
   9)
     echo -e "${YELLOW}🔄 Resuming incomplete download...${NC}"
-    yt-dlp $COOKIE_OPTION -f "bestvideo+bestaudio" $RECODE_VIDEO \
+    yt-dlp $COOKIE_OPTION -f "bestvideo+bestaudio/best" --merge-output-format mp4 \
+      --postprocessor-args "ffmpeg:-c:v libx264 -c:a aac -movflags +faststart" \
       --continue -o "$OUTPUT_DIR/$OUTPUT_TEMPLATE" "$url"
     ;;
   *)
