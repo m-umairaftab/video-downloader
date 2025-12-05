@@ -1,0 +1,81 @@
+╔════════════════════════════════════════════════════════════════╗
+║           YouTube Download - QUICK REFERENCE CARD              ║
+╚════════════════════════════════════════════════════════════════╝
+
+📥 BASIC DOWNLOADS
+──────────────────────────────────────────────────────────────────
+yt-dlp "URL"                           → Default download
+yt-dlp -f "best" "URL"                 → Best quality
+
+📺 QUALITY OPTIONS
+──────────────────────────────────────────────────────────────────
+yt-dlp -f "bestvideo[height<=720]+bestaudio" "URL"  → 720p max
+yt-dlp -f "bestvideo[height<=480]+bestaudio" "URL"  → 480p max
+yt-dlp -f "bestvideo[height<=360]+bestaudio" "URL"  → 360p max
+
+🎵 AUDIO ONLY
+──────────────────────────────────────────────────────────────────
+yt-dlp -x --audio-format mp3 "URL"     → MP3 download
+yt-dlp -x --audio-format m4a "URL"     → M4A download
+
+📂 FILE LOCATION
+──────────────────────────────────────────────────────────────────
+yt-dlp -o "~/Downloads/%(title)s.%(ext)s" "URL"
+yt-dlp -o "~/Desktop/%(title)s.%(ext)s" "URL"
+
+📋 PLAYLIST
+──────────────────────────────────────────────────────────────────
+yt-dlp "PLAYLIST_URL"                  → Download all
+yt-dlp --playlist-start 5 "URL"        → Start from video 5
+yt-dlp --playlist-end 10 "URL"         → Stop at video 10
+
+📝 WITH SUBTITLES
+──────────────────────────────────────────────────────────────────
+yt-dlp --write-subs --sub-lang en "URL"
+yt-dlp --write-auto-subs "URL"         → Auto-generated subs
+
+🔍 CHECK FORMATS FIRST
+──────────────────────────────────────────────────────────────────
+yt-dlp -F "URL"                        → List all formats
+yt-dlp -f 18 "URL"                     → Download format 18
+
+⚙️ USEFUL OPTIONS
+──────────────────────────────────────────────────────────────────
+--limit-rate 1M                        → Limit speed to 1MB/s
+--no-overwrites                        → Skip existing files
+--write-thumbnail                      → Save thumbnail
+--embed-thumbnail                      → Embed thumbnail in file
+--add-metadata                         → Add video metadata
+
+🔧 MAINTENANCE
+──────────────────────────────────────────────────────────────────
+brew upgrade yt-dlp                    → Update yt-dlp
+brew install ffmpeg                    → Install ffmpeg
+yt-dlp --version                       → Check version
+yt-dlp --rm-cache-dir                  → Clear cache
+
+💡 EXAMPLES
+──────────────────────────────────────────────────────────────────
+
+# Educational video (720p, custom folder)
+yt-dlp -f "bestvideo[height<=720]+bestaudio" \
+  -o "~/Downloads/Learning/%(title)s.%(ext)s" \
+  "URL"
+
+# Music as MP3 in Music folder
+yt-dlp -x --audio-format mp3 \
+  -o "~/Music/%(title)s.%(ext)s" \
+  "URL"
+
+# Entire playlist with numbering
+yt-dlp -o "~/Downloads/Course/%(playlist_index)s-%(title)s.%(ext)s" \
+  "PLAYLIST_URL"
+
+# Low quality for mobile (saves data)
+yt-dlp -f "worst" -o "%(title)s-mobile.%(ext)s" "URL"
+
+╔════════════════════════════════════════════════════════════════╗
+║  💾 Save this file: yt-dlp-cheatsheet.txt                      ║
+║  📚 Full guide: youtube-download-guide.md                      ║
+║  🎯 Quick script: ./yt-download.sh                             ║
+╚════════════════════════════════════════════════════════════════╝
